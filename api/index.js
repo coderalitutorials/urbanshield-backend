@@ -475,7 +475,203 @@
 
 
 
-import { randomUUID } from "node:crypto";
+// import { randomUUID } from "node:crypto";
+// import express from "express";
+// import cors from "cors";
+// import dotenv from "dotenv";
+// import nodemailer from "nodemailer";
+
+// dotenv.config();
+
+// const app = express();
+// const brandName = "Urban Shield Pest Control Services";
+// const orange = "#FD670B";
+// const cream = "#FFF4E7";
+// const allowedOrigins = [
+//   "http://localhost:5173",
+//   "https://urbanshieldpestcontrol.uk",
+//   "https://www.urbanshieldpestcontrol.uk",
+//   "https://urbanshield-frontend.vercel.app",
+// ];
+
+// app.use(cors({ origin: allowedOrigins, credentials: true }));
+// app.use(express.json());
+
+// app.get("/", (req, res) => {
+//   res.send(brandName + " backend server is running");
+// });
+
+// const htmlEntities = {
+//   "&": "&amp;",
+//   "<": "&lt;",
+//   ">": "&gt;",
+//   '"': "&quot;",
+//   "'": "&#39;",
+// };
+
+// function escapeHtml(value) {
+//   return value.replace(/[&<>"']/g, (character) => htmlEntities[character]);
+// }
+
+// function cleanText(value) {
+//   return typeof value === "string" ? value.trim() : "";
+// }
+
+// function subjectText(value) {
+//   return value.replace(/[\r\n]+/g, " ");
+// }
+
+// function renderEmail(heading, rows, message = "") {
+//   const details = rows.map(([label, value]) => `
+//     <tr>
+//       <th scope="row" style="padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #f0c8a6;">${escapeHtml(label)}</th>
+//       <td style="padding:12px 10px;border-bottom:1px solid #f0c8a6;word-break:break-word;">${escapeHtml(value)}</td>
+//     </tr>
+//   `).join("");
+
+//   const messageSection = message ? `
+//     <h2 style="font-size:16px;margin:24px 0 8px;">Message</h2>
+//     <p style="margin:0;line-height:1.6;word-break:break-word;">${escapeHtml(message).replace(/\r\n|\r|\n/g, "<br>")}</p>
+//   ` : "";
+
+//   return `<!doctype html>
+// <html lang="en-GB">
+//   <head>
+//     <meta charset="utf-8">
+//     <meta name="viewport" content="width=device-width, initial-scale=1">
+//     <title>${escapeHtml(heading)}</title>
+//   </head>
+//   <body style="margin:0;padding:24px 12px;background:${cream};color:#000;font-family:Arial,sans-serif;">
+//     <div style="max-width:560px;margin:0 auto;background:#fffaf4;border:1px solid ${orange};">
+//       <div style="background:${orange};padding:20px 24px;">
+//         <p style="margin:0 0 6px;font-size:14px;font-weight:bold;">${brandName}</p>
+//         <h1 style="margin:0;font-size:24px;line-height:1.2;">${escapeHtml(heading)}</h1>
+//       </div>
+//       <div style="padding:20px 24px 24px;">
+//         <table style="width:100%;border-collapse:collapse;background:${cream};font-size:14px;">${details}</table>
+//         ${messageSection}
+//       </div>
+//       <div style="padding:14px 24px;background:${cream};font-size:12px;">Website enquiry notification · London, United Kingdom</div>
+//     </div>
+//   </body>
+// </html>`;
+// }
+
+// async function sendLead({ heading, subject, rows, message = "", replyTo }) {
+//   const { EMAIL_USER, EMAIL_PASS, RECEIVER_EMAIL } = process.env;
+//   const transporter = nodemailer.createTransport({
+//     service: "gmail",
+//     auth: { user: EMAIL_USER, pass: EMAIL_PASS },
+//   });
+
+//   await transporter.sendMail({
+//     from: { name: brandName, address: EMAIL_USER },
+//     to: RECEIVER_EMAIL,
+//     ...(replyTo ? { replyTo: { address: replyTo } } : {}),
+//     subject,
+//     text: [heading, ...rows.map(([label, value]) => label + ": " + value), message].filter(Boolean).join("\n"),
+//     html: renderEmail(heading, rows, message),
+//   });
+// }
+
+// app.post("/api/contact", async (req, res) => {
+//   const { name, email, phone, postcode, service, message } = req.body ?? {};
+//   const lead = {
+//     name: cleanText(name),
+//     email: cleanText(email),
+//     phone: cleanText(phone),
+//     postcode: cleanText(postcode),
+//     service: cleanText(service),
+//     message: cleanText(message),
+//   };
+
+//   if (!lead.name || !lead.phone || !lead.postcode || !lead.message || !lead.email) {
+//     return res.status(400).json({
+//       success: false,
+//       message: "Name, email, phone number, postcode and message are required",
+//     });
+//   }
+
+//   try {
+//     const reference = "US-C-" + randomUUID().toUpperCase();
+//     await sendLead({
+//       heading: "New pest control enquiry",
+//       subject: "[Urban Shield enquiry] " + subjectText(lead.service || "Contact form submission") + " | Ref " + reference,
+//       replyTo: lead.email,
+//       rows: [
+//         ["Reference", reference],
+//         ["Name", lead.name],
+//         ["Email", lead.email],
+//         ["Postcode", lead.postcode],
+//         ["Phone number", lead.phone],
+//         ["Requested service", lead.service || "Not selected"],
+//       ],
+//       message: lead.message,
+//     });
+
+//     return res.status(200).json({ success: true, message: "Message sent successfully" });
+//   } catch (error) {
+//     console.error("Contact email failed:", error.code || error.name);
+//     return res.status(500).json({ success: false, message: "Email sending failed" });
+//   }
+// });
+
+// app.post("/api/callback", async (req, res) => {
+//   const { name, postcode, phone } = req.body ?? {};
+//   const lead = { name: cleanText(name), postcode: cleanText(postcode), phone: cleanText(phone) };
+
+//   if (!lead.name || !lead.postcode || !lead.phone) {
+//     return res.status(400).json({
+//       success: false,
+//       message: "Name, postcode, and phone number are required for call back",
+//     });
+//   }
+
+//   try {
+//     const reference = "US-CB-" + randomUUID().toUpperCase();
+//     await sendLead({
+//       heading: "New callback request",
+//       subject: "[Urban Shield callback] " + subjectText(lead.name) + " | Ref " + reference,
+//       rows: [
+//         ["Reference", reference],
+//         ["Name", lead.name],
+//         ["Postcode", lead.postcode],
+//         ["Phone number", lead.phone],
+//       ],
+//     });
+
+//     return res.status(200).json({ success: true, message: "Call back request sent successfully!" });
+//   } catch (error) {
+//     console.error("Callback email failed:", error.code || error.name);
+//     return res.status(500).json({ success: false, message: "Email sending failed" });
+//   }
+// });
+
+// const PORT = process.env.PORT || 5000;
+
+// app.listen(PORT, () => {
+//   console.log(brandName + " server running on port " + PORT);
+// });
+
+// export default app;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { randomInt } from "node:crypto";
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -593,13 +789,12 @@ app.post("/api/contact", async (req, res) => {
   }
 
   try {
-    const reference = "US-C-" + randomUUID().toUpperCase();
+    const reference = randomInt(1_000_000_000_000, 10_000_000_000_000);
     await sendLead({
       heading: "New pest control enquiry",
-      subject: "[Urban Shield enquiry] " + subjectText(lead.service || "Contact form submission") + " | Ref " + reference,
+      subject: "[Urban Shield enquiry] " + subjectText(lead.service || "Contact form submission") + " | #" + reference,
       replyTo: lead.email,
       rows: [
-        ["Reference", reference],
         ["Name", lead.name],
         ["Email", lead.email],
         ["Postcode", lead.postcode],
@@ -628,12 +823,11 @@ app.post("/api/callback", async (req, res) => {
   }
 
   try {
-    const reference = "US-CB-" + randomUUID().toUpperCase();
+    const reference = randomInt(1_000_000_000_000, 10_000_000_000_000);
     await sendLead({
       heading: "New callback request",
-      subject: "[Urban Shield callback] " + subjectText(lead.name) + " | Ref " + reference,
+      subject: "[Urban Shield callback] " + subjectText(lead.name) + " | #" + reference,
       rows: [
-        ["Reference", reference],
         ["Name", lead.name],
         ["Postcode", lead.postcode],
         ["Phone number", lead.phone],
